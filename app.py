@@ -1,7 +1,6 @@
 import streamlit as st
 from google import genai
 
-
 GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 
 st.set_page_config(page_title="Gemini Generator", layout="centered")
@@ -9,11 +8,7 @@ st.title("🤖 Γεννήτρια Κειμένου Gemini")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-# Το σταθερό prompt που καλείται αυτόματα με το κουμπί
-SYSTEM_PROMPT = """Είσαι ένας έμπειρος βοηθός γραφής.
-Απάντησε στα ελληνικά, με καθαρή δομή, συνοπτικά και χωρίς περιττές εισαγωγές.
-Λάβε υπόψη το παρακάτω κείμενο του χρήστη και απάντησε αναλόγως.
-
+SYSTEM_PROMPT = """
 Θέλω να μειώσεις το κείμενο με τα εξής χαρακτηριστικά:
 1. Να μην κόψεις από το περιεχόμενο και όλα τα βασικά στοιχεία
 2. Μην αλλάξεις το ύφος.
@@ -33,9 +28,7 @@ if st.button("🟢 Κλήση Gemini", use_container_width=True):
     else:
         with st.spinner("Το Gemini σκέφτεται..."):
             try:
-                # Το σταθερό prompt ενώνεται αυτόματα με το κείμενο του χρήστη
                 full_prompt = SYSTEM_PROMPT + user_input
-
                 response = client.models.generate_content(
                     model="gemini-3.5-flash",
                     contents=full_prompt
